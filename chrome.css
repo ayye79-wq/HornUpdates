@@ -19,3 +19,42 @@
 .hu-skip{position:absolute;left:8px;top:-60px;z-index:1000;background:#fff;color:#07111f;padding:8px 14px;border-radius:4px;font:700 .9rem/1.2 Inter,ui-sans-serif,system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.25)}
 .hu-skip:focus{top:8px}
 .hu-header a:focus-visible,.hu-footer a:focus-visible{outline:2px solid #73dce8;outline-offset:3px}
+
+/* ── Unified layout for legacy explainer and opinion articles ───────────────
+   These pages keep their own markup and inline styles; these rules (loaded
+   after them, with higher specificity) bring them onto the site's panel,
+   widths, type and single blue accent. */
+html body{background:#f3f5f8}
+html body .wrap{max-width:820px;margin:0 auto;padding:28px 0 12px}
+html body .wrap > .card{background:#fff;border:1px solid #dfe4ea;border-radius:12px;box-shadow:none;padding:40px 44px}
+html body .wrap > .card h1{font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:clamp(1.9rem,3.4vw,2.5rem);line-height:1.12;letter-spacing:-.015em;color:#152033}
+html body .wrap > .card h2{font-family:Georgia,"Times New Roman",serif;color:#152033;border-left-color:#3d67ff}
+html body .wrap > .card h3{color:#152033}
+html body .wrap > .card a:not(.button):not([class*="btn"]):not([class*="share"]){color:#2f54d6;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+html body .explainer-badge,html body .ex-badge{background:#e8eefe;color:#2f54d6;border-color:#c9d6fd}
+html body .badge{background:#2f54d6}
+html body .timeline-dot{background:#3d67ff}
+html body .risk-box strong,html body .player-card strong{color:#2f54d6}
+@media(max-width:620px){html body .wrap{padding:0 0 8px}html body .wrap > .card{border-radius:0;border-left:0;border-right:0;padding:24px 18px}}
+/* One accent: legacy red, pink, yellow and orange highlights become the site blue. */
+html body .author-card{background:#eef2fb}
+html body .author-avatar{background:#2f54d6}
+html body .author-name{color:#152033}
+html body :is(.tag-red,.tag2,.tag4,.tag-yellow,.tag-kenya,.tag-sudan,.tag-egypt,.tag-gray){background:#eef2fb;color:#2f54d6}
+html body .pull-quote{border-left-color:#3d67ff;background:#f3f6fd}
+html body .pull-quote p{color:#152033}
+html body .stat-box{background:#f3f6fd;border-color:#dfe4ea}
+html body :is(.stat-num,.stat-box .num){color:#152033}
+html body .fact-item{border-left-color:#3d67ff}
+/* The al-Shabaab explainer has its own hero and body; join them into one panel. */
+html body .ex-hero{background:#fff;color:#152033;max-width:820px;box-sizing:border-box;margin:28px auto 0;border:1px solid #dfe4ea;border-bottom:0;border-radius:12px 12px 0 0;text-align:left;padding:40px 44px 4px}
+html body .ex-hero::before{display:none}
+html body .ex-hero-inner{max-width:none}
+html body .ex-hero h1{color:#152033;font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:clamp(1.9rem,3.4vw,2.5rem)}
+html body .ex-hero p{color:#5d6b7e;margin-left:0}
+html body .ex-meta{color:#5d6b7e}
+html body .ex-body{background:#fff;max-width:820px;box-sizing:border-box;margin:0 auto 12px;border:1px solid #dfe4ea;border-top:0;border-radius:0 0 12px 12px;padding:12px 44px 44px}
+html body .ex-body h2{font-family:Georgia,"Times New Roman",serif}
+html body .ex-body a:not(.button){color:#2f54d6;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:620px){html body .ex-hero{margin-top:0;border-radius:0;border-left:0;border-right:0;padding:24px 18px 4px}html body .ex-body{border-radius:0;border-left:0;border-right:0;padding:12px 18px 30px}}
+html body .author-name a{color:#152033!important;text-decoration:none!important}
