@@ -15,6 +15,9 @@
   X-Robots-Tag: noindex, nofollow
   Cache-Control: no-store
 
+/check-your-inbox.html
+  X-Robots-Tag: noindex, nofollow
+
 /thank-you.html
   X-Robots-Tag: noindex, nofollow
 
