@@ -31,7 +31,7 @@
     .back-link:hover { color:#2563eb; }
     .explainer-badge { display:inline-block; background:#ecfdf5; color:#059669; border:1px solid #a7f3d0; border-radius:999px; padding:3px 12px; font-size:.8rem; font-weight:600; margin-bottom:12px; }
     .tagline { color:#6b7280; font-size:1.05rem; margin:0 0 10px; }
-    .meta { font-size:.85rem; color:#9ca3af; margin-bottom:0; }
+    .meta { font-size:.85rem; color:#6b7280; margin-bottom:0; }
     .divider { height:1px; background:#e5e7eb; margin:24px 0; }
     .player-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:14px; margin-top:12px; }
     .player-card { background:#f9fafb; border:1px solid #e5e7eb; border-radius:12px; padding:14px; }
@@ -54,7 +54,7 @@
     .insight-box strong { color:#059669; }
     .related-card { border:1px solid #e5e7eb; border-radius:10px; padding:12px 14px; margin-bottom:10px; text-decoration:none; display:block; color:inherit; transition:box-shadow .15s; }
     .related-card:hover { box-shadow:0 4px 12px rgba(0,0,0,.08); }
-    .related-card .rc-source { font-size:.8rem; color:#9ca3af; margin-top:4px; }
+    .related-card .rc-source { font-size:.8rem; color:#6b7280; margin-top:4px; }
     .related-card .rc-title { font-weight:600; color:#111827; }
     .explainer-nav { display:flex; gap:12px; flex-wrap:wrap; margin-top:12px; }
     .explainer-nav a { background:#f3f4f6; border:1px solid #e5e7eb; border-radius:10px; padding:10px 14px; text-decoration:none; color:#374151; font-size:.9rem; flex:1; min-width:180px; }
@@ -93,7 +93,7 @@
 <link rel="stylesheet" href="/chrome.css">
 </head>
 <body>
-<header class="hu-header"><div class="hu-masthead"><a class="hu-brand" href="/">Horn Updates<small>What is changing in the Horn of Africa, and why it matters.</small></a><nav aria-label="Main"><a href="/signal-brief.html">The Signal</a><a aria-current="page" href="/explainers.html">Explainers</a><a href="/opinion.html">Opinion</a><a href="/about.html">About</a></nav></div></header>
+<a class="hu-skip" href="#content">Skip to content</a><header class="hu-header"><div class="hu-masthead"><a class="hu-brand" href="/">Horn Updates<small>What is changing in the Horn of Africa, and why it matters.</small></a><nav aria-label="Main"><a href="/signal-brief.html">The Signal</a><a aria-current="page" href="/explainers.html">Explainers</a><a href="/opinion.html">Opinion</a><a href="/about.html">About</a></nav></div></header><span id="content" tabindex="-1"></span>
   <div class="wrap">
     <div class="card">
       <div><span class="explainer-badge">Explainer</span></div>
@@ -183,9 +183,6 @@
 
       <div class="divider"></div>
 
-      <h2>Latest Developments</h2>
-      <div id="related-articles"><p style="color:#9ca3af;font-size:.9rem;">Loading latest updates…</p></div>
-
       <div class="divider"></div>
 
       <div style="display:flex;gap:16px;align-items:flex-start;background:#f9fafb;border:1px solid #e5e7eb;border-radius:14px;padding:18px 20px;">
@@ -206,32 +203,6 @@
 
     <footer class="hu-footer"><div class="hu-footer-inner"><span>© 2026 Horn Updates</span><nav aria-label="Footer"><a href="/editorial-policy.html">Editorial policy</a><a href="/about.html">About</a><a href="/advertise.html">Advertise</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/disclaimer.html">Disclaimer</a><a href="/feed.xml">RSS</a></nav></div></footer>
   </div>
-
-  <script>
-    const KEYWORDS = ["ethiopia sea","red sea","assab","berbera","somaliland mou","port access","landlocked","djibouti","lapsset","naval base"];
-    fetch("/articles.json")
-      .then(r => r.json())
-      .then(data => {
-        const articles = (data.articles || [])
-          .filter(a => {
-            const text = ((a.title||"")+" "+(a.summary||"")).toLowerCase();
-            return KEYWORDS.some(k => text.includes(k));
-          })
-          .sort((a,b) => new Date(b.published_at||0), new Date(a.published_at||0))
-          .slice(0, 5);
-        const el = document.getElementById("related-articles");
-        if (!articles.length) { el.innerHTML = "<p style='color:#9ca3af;font-size:.9rem;'>No recent updates found.</p>"; return; }
-        el.innerHTML = articles.map(a => {
-          const url = a.source_url || a.link || "#";
-          const date = a.published_at ? new Date(a.published_at).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"}) : "";
-          return `<a class="related-card" href="${url}" target="_blank" rel="nofollow noopener noreferrer">
-            <div class="rc-title">${a.title||"Untitled"}</div>
-            <div class="rc-source">${a.source_name||""} · ${date}</div>
-          </a>`;
-        }).join("");
-      })
-      .catch(() => { document.getElementById("related-articles").innerHTML = ""; });
-  </script>
 <script src="/cookie-consent.js"></script>
 </body>
 </html>

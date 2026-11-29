@@ -3,6 +3,28 @@ http://hornupdates.com/*   https://hornupdates.com/:splat  301!
 http://www.hornupdates.com/*  https://hornupdates.com/:splat  301!
 https://www.hornupdates.com/*  https://hornupdates.com/:splat  301!
 
+# ── Repository internals: not part of the public site ────────
+/scripts/*                    /404.html  404!
+/data/*                       /404.html  404!
+/sources.json                 /404.html  404!
+/package.json                 /404.html  404!
+/package-lock.json            /404.html  404!
+/README.md                    /404.html  404!
+/MIGRATION_PLAN.md            /404.html  404!
+/REDESIGN_NOTES.md            /404.html  404!
+/ARTICLE_TEMPLATE.html        /404.html  404!
+/articles.json                /404.html  404!
+/unmapped_authors.json        /404.html  404!
+/why_matters_templates.json   /404.html  404!
+/backfill_context.py          /404.html  404!
+/clean_articles.py            /404.html  404!
+/generate_opinion.py          /404.html  404!
+/generate_rss.py              /404.html  404!
+/sync_author_pages.py         /404.html  404!
+/update_pulse.py              /404.html  404!
+/update_redirects.py          /404.html  404!
+/sitemap-reader.xml           /404.html  404!
+
 # ── index.html → / ────────────────────────────────────────────
 /index.html  /  301!
 
