@@ -149,7 +149,7 @@ function renderHome(editions) {
 
 function renderExplainers() {
   const groups = [...new Set(EXPLAINERS.map(e => e.region))];
-  const sections = groups.map(region => `<section class="section" id="${region === 'Ethiopia' ? 'ethiopia' : 'region'}"><div class="section-title"><h2>${escapeHtml(region)}</h2></div><div class="beat-grid">${EXPLAINERS.filter(e => e.region === region).map(e => `<article><h3><a href="${e.url}">${escapeHtml(e.title)}</a></h3><p>${escapeHtml(e.blurb)}</p><p class="beat-link"><a href="${e.url}">Read the explainer →</a></p></article>`).join('')}</div></section>`).join('');
+  const sections = groups.map(region => `<section class="section" id="${region === 'Ethiopia' ? 'ethiopia' : 'region'}"><div class="section-title"><h2>${escapeHtml(region)}</h2></div><div class="beat-grid${EXPLAINERS.filter(e => e.region === region).length % 3 === 1 ? ' cols-2' : ''}">${EXPLAINERS.filter(e => e.region === region).map(e => `<article><h3><a href="${e.url}">${escapeHtml(e.title)}</a></h3><p>${escapeHtml(e.blurb)}</p><p class="beat-link"><a href="${e.url}">Read the explainer →</a></p></article>`).join('')}</div></section>`).join('');
   return page({
     title: 'Explainers: Ethiopia and the Horn of Africa | Horn Updates',
     description: 'Background explainers on the Horn of Africa’s defining questions: Tigray, the GERD, Ethiopia’s search for sea access, Sudan’s war, al-Shabaab and South Sudan.',
