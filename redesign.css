@@ -77,3 +77,6 @@ main.container.reading .page-hero h1{font-size:clamp(2rem,3.6vw,2.8rem);line-hei
 /* Homepage hero: keep the Signal card no taller than the headline column. */
 .home-hero{align-items:center}
 .home-hero .brief-card h2{font-size:1.35rem}
+/* Groups that would leave one card alone in the last row use two columns. */
+.beat-grid.cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:620px){.beat-grid.cols-2{grid-template-columns:1fr}}
