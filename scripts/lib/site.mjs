@@ -130,7 +130,7 @@ function renderSignalIndex(editions) {
 function renderHome(editions) {
   const latest = editions[0];
   const card = latest
-    ? `<aside class="brief-card"><div class="eyebrow">The Signal · ${escapeHtml(editionLabel(latest))}</div><h2>${escapeHtml(latest.title)}</h2><p>${escapeHtml(latest.intro)}</p><a class="button" href="${latest.url}">Read this week’s Signal →</a></aside>`
+    ? `<aside class="brief-card"><div class="eyebrow">The Signal · ${escapeHtml(editionLabel(latest))}</div><h2>${escapeHtml(latest.title)}</h2><p>${latest.items.length} developments this week, each linked to its source.</p><a class="button" href="${latest.url}">Read this week’s Signal →</a></aside>`
     : '<aside class="brief-card"><div class="eyebrow">The Signal</div><h2>Every Monday</h2><p>What happened in Ethiopia and the Horn this week, why it matters and what to watch, with sources.</p><a class="button" href="/newsletter.html">Get the first edition →</a></aside>';
   const items = latest
     ? `<section class="section" id="latest"><div class="section-title"><h2>This week in the Horn</h2><p>From The Signal · ${escapeHtml(shortDate(latest.date))}</p></div><div class="story-grid">${latest.items.slice(0, HOME_ITEMS).map((item, i) => `<article class="story"><div class="eyebrow">${escapeHtml(item.country)} · ${escapeHtml(item.topic)}</div><h3><a href="${latest.url}#item-${i + 1}">${escapeHtml(item.headline)}</a></h3><p>${escapeHtml(item.why_it_matters)}</p></article>`).join('')}</div><p><a class="button" href="${latest.url}">Read the full edition →</a></p></section>`

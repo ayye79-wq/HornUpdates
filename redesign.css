@@ -74,3 +74,6 @@ main :is(h1,h2,h3,h4) a:hover{color:var(--accent)}
 @media(max-width:620px){main.container,.article-shell{border-radius:0;border-left:0;border-right:0;margin:0 0 20px;padding:24px 18px 30px}main.container:has(> .article-shell){padding:0}}
 .edition-title{font-size:clamp(1.6rem,2.6vw,2.1rem);margin:0 0 .5rem;line-height:1.15}
 main.container.reading .page-hero h1{font-size:clamp(2rem,3.6vw,2.8rem);line-height:1.08}
+/* Homepage hero: keep the Signal card no taller than the headline column. */
+.home-hero{align-items:center}
+.home-hero .brief-card h2{font-size:1.35rem}
