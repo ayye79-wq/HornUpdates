@@ -58,3 +58,7 @@ html body .ex-body h2{font-family:Georgia,"Times New Roman",serif}
 html body .ex-body a:not(.button){color:#2f54d6;text-decoration:underline;text-underline-offset:3px}
 @media(max-width:620px){html body .ex-hero{margin-top:0;border-radius:0;border-left:0;border-right:0;padding:24px 18px 4px}html body .ex-body{border-radius:0;border-left:0;border-right:0;padding:12px 18px 30px}}
 html body .author-name a{color:#152033!important;text-decoration:none!important}
+/* Notice, context and source boxes: one neutral blue treatment instead of peach, amber and green. */
+html body :is(.disclaimer,.context-box,.source-box,.callout,.climate){background:#f3f6fd;border:1px solid #dfe4ea;border-left:3px solid #3d67ff;color:#152033}
+html body :is(.disclaimer,.context-box,.source-box,.callout,.climate) strong{color:#152033}
+html body :is(.tag-orange,.tag-green,.tag-ethiopia){background:#eef2fb;color:#2f54d6}
