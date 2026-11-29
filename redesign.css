@@ -44,3 +44,33 @@
 a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .site-header a:focus-visible{outline-color:#73dce8}
 @media(max-width:620px){.home-hero{padding:16px 0 24px;gap:20px}.home-hero h1{font-size:2.15rem;margin-bottom:.5rem}.home-hero .dek{font-size:1.02rem}.topic-row a,.topic-row .tag{padding:8px 12px}}
+
+/* ── Unified layout (Nov 2026) ────────────────────────────────────────────
+   Every page: grey page ground, content on one white bordered panel.
+   Two widths only: reading (articles, editions, policies) and index (home,
+   explainers, opinion lists). Body text in the sans face; serif for headings. */
+:root{--wash:#f3f5f8;--panel-radius:12px;--reading:820px;--index:1160px}
+body{background:var(--wash)}
+main.container,.article-shell{background:var(--paper);border:1px solid var(--rule);border-radius:var(--panel-radius);margin:28px auto 44px}
+main.container{max-width:var(--index);padding:32px 40px 44px}
+main.container.reading{max-width:var(--reading)}
+main.article-shell,.article-shell{max-width:var(--reading);padding:40px 44px}
+/* A page whose article is already a panel doesn't get a second one around it. */
+main.container:has(> .article-shell){background:none;border:0;padding:0;max-width:var(--reading)}
+main.container:has(> .article-shell) > .article-shell{margin-top:0}
+.page-hero{max-width:none}
+.page-hero h1,.page-hero p{max-width:none}
+.section:last-child{padding-bottom:0}
+.article-body{font-family:var(--sans);font-size:1rem;line-height:1.7}
+.article-body h2,.article-body h3{font-family:var(--serif)}
+/* Links inside running text look like links. */
+main p a,main li a,main dd a,.signal-sources a,.article-body a,.edition-intro a{color:var(--accent);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+main :is(h1,h2,h3,h4) a,main a.button,main a.tag,main .beat-link a,main .story-meta a{text-decoration:none}
+main :is(h1,h2,h3,h4) a{color:inherit}
+main :is(h1,h2,h3,h4) a:hover{color:var(--accent)}
+.opinion-band .meta{text-transform:none;letter-spacing:0;font-size:.86rem;color:#c6d1de}
+.opinion-band p a{color:#fff}
+.edition-label{margin-bottom:6px}
+@media(max-width:620px){main.container,.article-shell{border-radius:0;border-left:0;border-right:0;margin:0 0 20px;padding:24px 18px 30px}main.container:has(> .article-shell){padding:0}}
+.edition-title{font-size:clamp(1.6rem,2.6vw,2.1rem);margin:0 0 .5rem;line-height:1.15}
+main.container.reading .page-hero h1{font-size:clamp(2rem,3.6vw,2.8rem);line-height:1.08}
