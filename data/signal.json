@@ -1,4 +1,148 @@
 {
-  "updated_at": null,
-  "editions": []
+  "updated_at": "2026-11-29T16:34:20Z",
+  "editions": [
+    {
+      "id": "2026-11-29",
+      "number": 1,
+      "date": "2026-11-29",
+      "title": "Fighting near Badme raises Ethiopia–Eritrea stakes; Sudan rejects Abiy's mediation",
+      "intro": "Federal and Tigray forces clashed near Badme, where Eritrean troops had been reported deployed, as Addis Ababa and Asmara traded accusations of arming each other's opponents. Khartoum rejected Abiy's offer to host Sudanese talks and accused Ethiopia of backing the RSF, which Ethiopia denies. Separately, drone strikes in Blue Nile state reportedly killed 17 civilians.",
+      "url": "/signal/2026-11-29.html",
+      "items": [
+        {
+          "headline": "Residents report federal-Tigray fighting near Badme as Ethiopia–Eritrea rhetoric escalates",
+          "country": "Ethiopia",
+          "topic": "Conflict & Security",
+          "what_happened": "Residents told BBC Amharic that the Ethiopian National Defense Force (ENDF) and TPLF-led Tigray forces fought on 25–26 November in Gemhalo and Nafra, near Badme and the Eritrean border. Conflict monitor ACLED said the ENDF and its ally, the Tigray Peace Force, took full control of Gual Gemhalo and appeared to be moving toward Geza Tegaru and Sembel. ACLED had earlier reported an Eritrean deployment there, and BBC said it was unclear whether those troops withdrew. On 26 November Prime Minister Abiy Ahmed accused Eritrea in parliament of arming rebels and warned it. Eritrea denies this and its information minister accused Ethiopia of planning an invasion.",
+          "why_it_matters": "The fighting that began in Tigray in September has reached ground where Eritrean forces were reported to be deployed, which raises the risk of direct contact between the two national armies. BBC reported no clear evidence so far of clashes between Eritrean troops and the ENDF. Rhetoric from both governments on sea access and alleged invasion plans leaves little room for de-escalation.",
+          "what_to_watch": "Watch for any reported contact between ENDF and Eritrean troops as federal forces move toward Geza Tegaru and Sembel. Also watch for statements from Asmara or international mediators responding to Abiy's parliamentary warning. Neither the residents' accounts nor ACLED's control claims have been independently confirmed, and the federal government and TPLF were not quoted on the fighting.",
+          "sources": [
+            {
+              "name": "BBC Amharic",
+              "url": "https://www.bbc.com/amharic/articles/cm4gnlqwn0z9o?at_medium=RSS&at_campaign=rss",
+              "title": "Residents say fighting has taken place since Wednesday in border areas near Badme",
+              "published": "2026-11-27",
+              "kind": "international",
+              "language": "Amharic"
+            }
+          ],
+          "background": {
+            "url": "/explainer-ethiopia-eritrea-border.html",
+            "title": "The Ethiopia–Eritrea border"
+          }
+        },
+        {
+          "headline": "Eritrea rejects Abiy's Red Sea remarks, accuses Ethiopia of arming Eritrean opposition",
+          "country": "Eritrea",
+          "topic": "Diplomacy",
+          "what_happened": "Eritrea's Information Minister Yemane Gebremeskel called Prime Minister Abiy Ahmed's recent parliamentary remarks on the Red Sea and Eritrea \"lies and deceptive tactics,\" BBC Afaan Oromoo reported. In parliament, Abiy said Ethiopia wants Eritrea to stop arming Ethiopia's enemies and to pursue joint development. He said Ethiopia does not seek to invade for sea access and that Asmara had refused offers of electricity, roads and port development. Yemane accused Ethiopia of hosting and arming Eritrean opposition groups, including the Red Sea Afar Democratic Organisation (RSADO). He also cited aid figures for Ethiopia that, according to the BBC, he gave no source for and the BBC could not verify.",
+          "why_it_matters": "An Eritrean official publicly naming armed opposition groups allegedly backed by Addis Ababa is unusual and suggests both governments are now trading accusations of proxy support. That raises the risk that rhetoric over Red Sea access turns into confrontation.",
+          "what_to_watch": "Watch for any troop movements along the shared border and whether either government follows up on the claims about armed opposition groups. Also watch for regional or international mediation efforts.",
+          "sources": [
+            {
+              "name": "BBC Afaan Oromoo",
+              "url": "https://www.bbc.com/afaanoromoo/articles/c8n50q4vdq4ro?at_medium=RSS&at_campaign=rss",
+              "title": "What was Eritrea's response to PM Abiy's warning in parliament?",
+              "published": "2026-11-28",
+              "kind": "international",
+              "language": "Afaan Oromoo"
+            }
+          ],
+          "background": {
+            "url": "/explainer-ethiopia-sea.html",
+            "title": "Why Ethiopia wants Red Sea access"
+          }
+        },
+        {
+          "headline": "Sudan's government rejects Abiy's offer to host Sudanese peace talks in Ethiopia",
+          "country": "Sudan",
+          "topic": "Diplomacy",
+          "what_happened": "Sudan's government rejected an offer by Ethiopian Prime Minister Abiy Ahmed to host an inclusive Sudanese dialogue, according to a statement seen by Radio Dabanga. It said Ethiopia lacked neutrality and accused it of supporting the Rapid Support Forces (RSF), particularly on the Blue Nile front, and of allowing drones to be launched from its territory. Ethiopia denies the allegations. Khartoum called for an independent investigation and urged the African Union to exclude Ethiopia from any facilitation role. The RSF-aligned Sudan Founding Alliance (Tasees) and the civilian Sumoud coalition both welcomed Abiy's proposal, which he said would keep equal distance from all parties.",
+          "why_it_matters": "The rejection makes clear that Khartoum now treats Addis Ababa as a party to the war rather than a mediator. That narrows Ethiopia's diplomatic role and raises the risk of rising Ethiopia-Sudan tension along the Blue Nile border. Support for the plan from Tasees and Sumoud, but not the government, also shows how divided Sudan's actors are over who should broker talks.",
+          "what_to_watch": "Watch whether the African Union responds to Khartoum's call for an investigation and for Ethiopia's exclusion, and whether Addis Ababa answers the drone and Blue Nile accusations in more detail. Also watch whether any rival venue or mediator gains the government's backing.",
+          "sources": [
+            {
+              "name": "Radio Dabanga (Sudan)",
+              "url": "https://www.dabangasudan.org/en/all-news/article/sudan-rejects-ethiopias-initiative-to-host-peace-talks",
+              "title": "Sudan rejects Ethiopia's initiative to host peace talks",
+              "published": "2026-11-25",
+              "kind": "independent",
+              "language": "English"
+            }
+          ],
+          "background": {
+            "url": "/explainer-sudan-war.html",
+            "title": "Sudan’s war explained"
+          }
+        },
+        {
+          "headline": "Abiy tells parliament Ethiopia will commit time and money to help end Sudan's war",
+          "country": "Ethiopia",
+          "topic": "Diplomacy",
+          "what_happened": "Prime Minister Abiy Ahmed told the House of Peoples' Representatives on November 26 that \"Sudan's peace is our peace\" and that Ethiopia is ready to commit time and financial resources to restoring peace there, according to state-affiliated Fana Media Corporation. He urged Sudan's warring parties to give the peace initiative a chance. Responding to arguments that Ethiopia should first resolve its own internal conflicts, he said Ethiopia's experience of war gives it useful lessons. He contrasted this with approaches that mainly involve financing parties to a conflict. He also cited Ethiopia's past mediation roles in Sudan, between Somalia and Kenya, and in South Sudan.",
+          "why_it_matters": "The speech sets out Addis Ababa's bid for a mediating role in Sudan and openly answers domestic critics who say ongoing conflicts at home weaken Ethiopia's standing. Abiy's contrast with countries that finance warring parties implies criticism of external backers in Sudan's war, which could affect Ethiopia's relations with other regional actors. The account reflects the official position and the claims about Ethiopia's past mediation roles were not independently confirmed in the source.",
+          "what_to_watch": "Watch whether Sudan's warring parties or existing mediators respond to the offer and whether Ethiopia is given a formal role in any peace process. Also watch for any concrete funding or hosting commitment from Addis Ababa.",
+          "sources": [
+            {
+              "name": "Fana Media Corporation",
+              "url": "https://www.fanamc.com/english/sudans-peace-is-our-peace-pm-abiy-says-ethiopia-will-spare-no-effort-to-support-peace-in-sudan-calls-on-warring-parties-to-give-peace-a-chance/?utm_source=rss&utm_medium=rss&utm_campaign=sudans-peace-is-our-peace-pm-abiy-says-ethiopia-will-spare-no-effort-to-support-peace-in-sudan-calls-on-warring-parties-to-give-peace-a-chance",
+              "title": "\"Sudan's Peace Is Our Peace\": PM Abiy Says Ethiopia Will Spare No Effort to Support Peace in Sudan, Calls on Warring Parties to Give Peace a Chance",
+              "published": "2026-11-27",
+              "kind": "state-affiliated",
+              "language": "English"
+            }
+          ],
+          "background": {
+            "url": "/explainer-sudan-war.html",
+            "title": "Sudan’s war explained"
+          }
+        },
+        {
+          "headline": "UN condemns Blue Nile drone strikes reported to have killed 17 civilians in Ed Damazin",
+          "country": "Sudan",
+          "topic": "Conflict & Security",
+          "what_happened": "According to local sources cited by Radio Dabanga, more than 40 suicide drones hit several locations in Sudan's Blue Nile state on Tuesday, including the capital Ed Damazin and El Roseires. The Blue Nile Civil Society Initiative put the toll at 17 dead and 20 injured and attributed the attacks to the Rapid Support Forces (RSF) and the SPLM-North. That attribution could not be independently confirmed. UN spokesperson Stéphane Dujarric condemned the strikes. Separately, OCHA identified more than 6,700 recently displaced families at two sites in El Roseires.",
+          "why_it_matters": "The strikes suggest the war is intensifying in Blue Nile, a state on Sudan's borders with Ethiopia and South Sudan, as the RSF advances on several fronts there. More fighting and displacement there would add to humanitarian needs the UN says are already underfunded, and could spill across those borders.",
+          "what_to_watch": "Watch whether the Sudanese army's 4th Infantry Division, now reinforced by the Sudan Shield Forces, can halt the RSF advance on Ed Damazin and El Roseires. Also watch whether donors respond to the UN's warning that \"very significant gaps\" remain in Blue Nile funding.",
+          "sources": [
+            {
+              "name": "Radio Dabanga (Sudan)",
+              "url": "https://www.dabangasudan.org/en/all-news/article/un-condemns-drone-strikes-that-killed-17-civilians-in-blue-nile",
+              "title": "UN condemns drone strikes that killed 17 civilians in Blue Nile",
+              "published": "2026-11-26",
+              "kind": "independent",
+              "language": "English"
+            }
+          ],
+          "background": {
+            "url": "/explainer-sudan-war.html",
+            "title": "Sudan’s war explained"
+          }
+        },
+        {
+          "headline": "Abiy reviews Tigray caretaker administration's progress; state media reports gains",
+          "country": "Ethiopia",
+          "topic": "Politics",
+          "what_happened": "Prime Minister Abiy Ahmed held a follow-up review meeting with the Tigray Region Caretaker Administration, according to the state-run Ethiopian News Agency. ENA said the administration was established by the federal government on October 16, 2026, after a House of Federation decision and a Council of Ministers regulation. It has a six-month mandate to restore security, rebuild institutions, resume services, return displaced people and prepare elections. Citing a November 18 briefing by the administration's Communication Office, ENA reported that governance structures now reach the kebele level, education has resumed in all areas and salary payments have restarted. These claims reflect the official position and could not be independently confirmed.",
+          "why_it_matters": "The federally created caretaker body is now the main vehicle for governing Tigray, and its record on salaries, services and returns will shape whether its authority is accepted locally. The government's account offers no independent or opposing view, so the extent of real recovery on the ground remains unclear.",
+          "what_to_watch": "Watch for independent or Tigrayan political actors' assessments of the reported progress, any concrete steps on returning displaced people, and whether an election timetable emerges before the six-month mandate that began October 16 runs out.",
+          "sources": [
+            {
+              "name": "Ethiopian News Agency",
+              "url": "https://www.ena.et/web/eng/w/eng_9999627",
+              "title": "PM Abiy Reviews Tigray Region Recovery Progress, Reaffirms Priorities with Caretaker Administration",
+              "published": "2026-11-28",
+              "kind": "state",
+              "language": "English"
+            }
+          ],
+          "background": {
+            "url": "/explainer-tigray.html",
+            "title": "The Tigray war explained"
+          }
+        }
+      ],
+      "modified": "2026-11-29"
+    }
+  ]
 }
