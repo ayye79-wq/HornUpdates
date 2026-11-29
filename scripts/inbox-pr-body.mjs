@@ -4,9 +4,12 @@
 import fs from 'node:fs/promises';
 
 const MAX_LISTED = 40;
-const inbox = JSON.parse(await fs.readFile(new URL('../data/inbox.json', import.meta.url), 'utf8'));
+// INBOX_FILE lets the Monday job read the inbox from the open PR's branch.
+const inbox = JSON.parse(await fs.readFile(process.env.INBOX_FILE || new URL('../data/inbox.json', import.meta.url), 'utf8'));
 const previous = process.env.PREVIOUS_BODY_FILE ? await fs.readFile(process.env.PREVIOUS_BODY_FILE, 'utf8').catch(() => '') : '';
-const ticked = new Set([...previous.matchAll(/^- \[[xX]\] `([^`]+)`/gm)].map(m => m[1]));
+// SUGGESTED_IDS (comma-separated, from scripts/suggest-picks.mjs) arrive pre-ticked.
+const suggested = (process.env.SUGGESTED_IDS || '').split(',').map(s => s.trim()).filter(Boolean);
+const ticked = new Set([...previous.matchAll(/^- \[[xX]\] `([^`]+)`/gm)].map(m => m[1]).concat(suggested));
 
 const clean = s => String(s).replace(/[\r\n`[\]]+/g, ' ').trim();
 // Ethiopia-focused outlets first; within each group take one candidate per outlet in
@@ -53,7 +56,7 @@ const body = `<!-- hornupdates-inbox -->
 For contested events, tick more than one side's coverage where you can.
 
 Merging with nothing ticked just saves the inbox.
-
+${suggested.length ? `\n> **Claude pre-ticked ${suggested.length} suggested stories for this Monday's edition.** Untick any you don't want, tick others, then merge.\n` : ''}
 ${lines.length ? lines.join('\n') : '_No new candidates._'}
 ${candidates.length > MAX_LISTED ? `\n_${candidates.length - MAX_LISTED} older candidates not shown; they stay in \`data/inbox.json\`._\n` : ''}${errors.length ? `\n<details><summary>Source errors (${errors.length})</summary>\n\n${errors.join('\n')}\n</details>\n` : ''}`;
 

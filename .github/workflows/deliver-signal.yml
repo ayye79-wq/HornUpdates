@@ -1,0 +1,29 @@
+name: Draft The Signal newsletter
+
+# When a Publish PR merges (data/signal.json changes on main), save the newest edition
+# as a draft email in Buttondown and tell the editor. Sending stays a manual click.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'data/signal.json'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  draft-email:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Create Buttondown draft
+        env:
+          BUTTONDOWN_API_KEY: ${{ secrets.BUTTONDOWN_API_KEY }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          APPROVAL_EMAIL_TO: ${{ vars.APPROVAL_EMAIL_TO || 'Ayye79@gmail.com' }}
+          APPROVAL_EMAIL_FROM: ${{ vars.APPROVAL_EMAIL_FROM || 'HornUpdates Approvals <approvals@hornupdates.com>' }}
+        run: node scripts/send-edition-email.mjs

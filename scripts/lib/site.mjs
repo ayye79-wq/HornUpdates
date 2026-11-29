@@ -11,6 +11,7 @@ export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '
 const SIGNAL_PATH = path.join(ROOT, 'data/signal.json');
 const FEED_LIMIT = 30;
 const HOME_ITEMS = 6;
+const FEED_MIN_EDITIONS = 3;
 
 export const COUNTRIES = ['Ethiopia', 'Eritrea', 'Djibouti', 'Somalia', 'Sudan', 'South Sudan', 'Kenya', 'Regional'];
 export const TOPICS = ['Politics', 'Conflict & Security', 'Economy', 'Humanitarian', 'Diplomacy', 'Rights & Society'];
@@ -108,7 +109,7 @@ function renderEdition(edition, newer, older) {
 
 function renderSignalIndex(editions) {
   const [latest, ...older] = editions;
-  const intro = '<p>A weekly briefing on Ethiopia and the Horn of Africa: what happened, why it matters and what to watch, with every item linked to its source, including reporting in Amharic, Afaan Oromoo and Tigrinya.</p>';
+  const intro = '<p>Every Monday: the developments in Ethiopia and the Horn that matter this week, explained in five minutes, with every claim linked to its source, including reporting in Amharic, Afaan Oromoo and Tigrinya.</p>';
   const current = latest
     ? `<section class="section"><div class="section-title"><h2>${escapeHtml(latest.title)}</h2><p>${escapeHtml(editionLabel(latest))}</p></div><p class="edition-intro">${escapeHtml(latest.intro)}</p><div class="signal-list">${latest.items.map(renderItem).join('')}</div><p><a class="button" href="${latest.url}">Permalink to this edition</a></p></section>`
     : '<section class="section"><div class="signal-box"><div><div class="eyebrow">First edition</div><h2>Coming soon.</h2></div><div><p>The first weekly edition of The Signal is in preparation. Until then, our explainers cover the background to the stories that matter.</p><p><a href="/explainers.html"><strong>Browse explainers →</strong></a></p></div></div></section>';
@@ -128,12 +129,12 @@ function renderHome(editions) {
   const latest = editions[0];
   const card = latest
     ? `<aside class="brief-card"><div class="eyebrow">The Signal · ${escapeHtml(editionLabel(latest))}</div><h2>${escapeHtml(latest.title)}</h2><p>${escapeHtml(latest.intro)}</p><a class="button" href="${latest.url}">Read this week’s Signal →</a></aside>`
-    : '<aside class="brief-card"><div class="eyebrow">The Signal</div><h2>Weekly briefing</h2><p>What happened in Ethiopia and the Horn this week, why it matters and what to watch, with sources.</p><a class="button" href="/newsletter.html">Get the first edition →</a></aside>';
+    : '<aside class="brief-card"><div class="eyebrow">The Signal</div><h2>Every Monday</h2><p>What happened in Ethiopia and the Horn this week, why it matters and what to watch, with sources.</p><a class="button" href="/newsletter.html">Get the first edition →</a></aside>';
   const items = latest
     ? `<section class="section" id="latest"><div class="section-title"><h2>This week in the Horn</h2><p>From The Signal · ${escapeHtml(shortDate(latest.date))}</p></div><div class="story-grid">${latest.items.slice(0, HOME_ITEMS).map((item, i) => `<article class="story"><div class="eyebrow">${escapeHtml(item.country)} · ${escapeHtml(item.topic)}</div><h3><a href="${latest.url}#item-${i + 1}">${escapeHtml(item.headline)}</a></h3><p>${escapeHtml(item.why_it_matters)}</p></article>`).join('')}</div><p><a class="button" href="${latest.url}">Read the full edition →</a></p></section>`
     : '';
   const explainers = `<section class="section" id="explainers"><div class="section-title"><h2>Background that lasts</h2><p><a href="/explainers.html">All explainers →</a></p></div><div class="beat-grid">${EXPLAINERS.slice(0, 6).map((e, i) => `<article><div class="beat-num">${pad(i + 1)}</div><h3><a href="${e.url}">${escapeHtml(e.title)}</a></h3><p>${escapeHtml(e.blurb)}</p></article>`).join('')}</div></section>`;
-  const body = `<section class="home-hero"><div><div class="eyebrow">Horn Updates · Ethiopia and the Horn of Africa</div><h1>What is changing in the Horn — and why it matters.</h1><p class="dek">Sourced analysis of Ethiopia, Eritrea, Somalia, Sudan, South Sudan and Djibouti. We read local-language reporting so you get the context, not just the headline.</p><div class="topic-row">${COUNTRIES.slice(0, 6).map(c => `<span class="tag">${c}</span>`).join('')}</div></div>${card}</section>${items}<section class="section" id="analysis"><div class="section-title"><h2>Analysis &amp; opinion</h2><p><a href="/opinion.html">All analysis →</a></p></div><div class="story-grid analysis-grid">${ANALYSIS_PICKS.map(a => `<article class="story"><div class="eyebrow">${escapeHtml(a.label)}</div><h3><a href="${a.url}">${escapeHtml(a.title)}</a></h3><p>${escapeHtml(a.blurb)}</p>${a.byline ? `<div class="story-meta">${escapeHtml(a.byline)}</div>` : ''}</article>`).join('')}</div></section>${explainers}<section class="section"><div class="signal-box"><div><div class="eyebrow">Editorial standard</div><h2>Every claim has a source.</h2></div><div><p>Automation helps us find and draft stories; an editor checks every item against its source before it is published. Contested claims are attributed to the party making them, and state media is labelled.</p><p><a href="/editorial-policy.html"><strong>Read the editorial policy →</strong></a></p></div></div></section><section class="section newsletter"><div class="eyebrow">The Signal by email</div><h2>One briefing a week. No noise.</h2><p>What happened in the Horn, why it matters and what to watch next.</p><a class="button" href="/newsletter.html">Subscribe</a></section>`;
+  const body = `<section class="home-hero"><div><div class="eyebrow">Horn Updates · Ethiopia and the Horn of Africa</div><h1>What is changing in the Horn — and why it matters.</h1><p class="dek">Every Monday: the developments in Ethiopia and the Horn that matter this week, explained in five minutes, with every claim linked to its source, including reporting in Amharic, Afaan Oromoo and Tigrinya.</p><div class="topic-row">${COUNTRIES.slice(0, 6).map(c => `<a class="tag" href="/explainers.html#${c === 'Ethiopia' ? 'ethiopia' : 'region'}">${c}</a>`).join('')}</div></div>${card}</section>${items}<section class="section" id="analysis"><div class="section-title"><h2>Analysis &amp; opinion</h2><p><a href="/opinion.html">All analysis →</a></p></div><div class="story-grid analysis-grid">${ANALYSIS_PICKS.map(a => `<article class="story"><div class="eyebrow">${escapeHtml(a.label)}</div><h3><a href="${a.url}">${escapeHtml(a.title)}</a></h3><p>${escapeHtml(a.blurb)}</p>${a.byline ? `<div class="story-meta">${escapeHtml(a.byline)}</div>` : ''}</article>`).join('')}</div></section>${explainers}<section class="section"><div class="signal-box"><div><div class="eyebrow">Editorial standard</div><h2>Every claim has a source.</h2></div><div><p>Automation helps us find and draft stories; an editor checks every item against its source before it is published. Contested claims are attributed to the party making them, and state media is labelled.</p><p><a href="/editorial-policy.html"><strong>Read the editorial policy →</strong></a></p></div></div></section><section class="section newsletter"><div class="eyebrow">The Signal by email</div><h2>One briefing a week. No noise.</h2><p>What happened in the Horn, why it matters and what to watch next.</p><a class="button" href="/newsletter.html">Subscribe</a></section>`;
   return page({
     title: 'Horn Updates — Ethiopia and Horn of Africa News Analysis',
     description: 'Sourced weekly analysis of Ethiopia and the Horn of Africa: politics, conflict, economy and diplomacy across Ethiopia, Eritrea, Somalia, Sudan, South Sudan and Djibouti.',
@@ -146,7 +147,7 @@ function renderHome(editions) {
 
 function renderExplainers() {
   const groups = [...new Set(EXPLAINERS.map(e => e.region))];
-  const sections = groups.map(region => `<section class="section"><div class="section-title"><h2>${escapeHtml(region)}</h2></div><div class="beat-grid">${EXPLAINERS.filter(e => e.region === region).map(e => `<article><h3><a href="${e.url}">${escapeHtml(e.title)}</a></h3><p>${escapeHtml(e.blurb)}</p><p class="beat-link"><a href="${e.url}">Read the explainer →</a></p></article>`).join('')}</div></section>`).join('');
+  const sections = groups.map(region => `<section class="section" id="${region === 'Ethiopia' ? 'ethiopia' : 'region'}"><div class="section-title"><h2>${escapeHtml(region)}</h2></div><div class="beat-grid">${EXPLAINERS.filter(e => e.region === region).map(e => `<article><h3><a href="${e.url}">${escapeHtml(e.title)}</a></h3><p>${escapeHtml(e.blurb)}</p><p class="beat-link"><a href="${e.url}">Read the explainer →</a></p></article>`).join('')}</div></section>`).join('');
   return page({
     title: 'Explainers: Ethiopia and the Horn of Africa | Horn Updates',
     description: 'Background explainers on the Horn of Africa’s defining questions: Tigray, the GERD, Ethiopia’s search for sea access, Sudan’s war, al-Shabaab and South Sudan.',
@@ -190,8 +191,21 @@ async function buildSitemap(editions, builtOn) {
   await fs.writeFile(file, `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${lines.join('\n')}\n</urlset>\n`);
 }
 
+async function feedFallback() {
+  const out = [];
+  for (const a of ANALYSIS_PICKS) {
+    const html = await fs.readFile(path.join(ROOT, a.url.replace(/^\//, '')), 'utf8').catch(() => '');
+    const date = (html.match(/"datePublished":\s*"(\d{4}-\d{2}-\d{2})/) || [])[1];
+    if (date) out.push({ title: a.title, url: a.url, date, intro: a.blurb });
+  }
+  return out;
+}
+
 async function buildFeed(editions, builtAt) {
-  const items = editions.slice(0, FEED_LIMIT).map(e => {
+  // Readers who subscribe before the first few editions still get something to read.
+  const entries = editions.length >= FEED_MIN_EDITIONS ? editions : [...editions, ...(await feedFallback())];
+  entries.sort((a, b) => b.date.localeCompare(a.date));
+  const items = entries.slice(0, FEED_LIMIT).map(e => {
     const link = `${SITE}${e.url}`;
     return `<item><title>${escapeXml(e.title)}</title><link>${link}</link><guid>${link}</guid><pubDate>${at(e.date).toUTCString()}</pubDate><description>${escapeXml(e.intro)}</description></item>`;
   }).join('\n');
@@ -200,6 +214,22 @@ async function buildFeed(editions, builtAt) {
 ${items}
 </channel></rss>
 `);
+}
+
+// The signup form posts to Buttondown once site.config.json names the newsletter;
+// until then it stays a Netlify form. Rewrites newsletter.html in place (idempotent).
+async function applySignupForm() {
+  const config = JSON.parse(await fs.readFile(path.join(ROOT, 'site.config.json'), 'utf8').catch(() => '{}'));
+  const username = String(config.buttondown_username || '').trim();
+  const file = path.join(ROOT, 'newsletter.html');
+  const html = await fs.readFile(file, 'utf8');
+  const form = html.match(/<form name="the-signal"[\s\S]*?<\/form>/);
+  if (!form) throw new Error('newsletter.html: signup form not found');
+  const field = '<label for="newsletter-email"><strong>Email address</strong></label><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><input id="newsletter-email" type="email" name="email" autocomplete="email" required placeholder="you@example.com" style="flex:1;min-width:220px;padding:12px;border:1px solid #cbd5e1;border-radius:8px"><button class="button" type="submit" style="border:0;cursor:pointer">Subscribe</button></div>';
+  const next = username
+    ? `<form name="the-signal" action="https://buttondown.com/api/emails/embed-subscribe/${encodeURIComponent(username)}" method="post"><input type="hidden" name="tag" value="website">${field}<p class="meta">You'll get a confirmation email first. No purchased lists, no spam, and every briefing has an unsubscribe link.</p></form>`
+    : `<form name="the-signal" method="POST" action="/thank-you.html" data-netlify="true" netlify-honeypot="bot-field"><input type="hidden" name="form-name" value="the-signal"><input type="hidden" name="bot-field">${field}<p class="meta">No purchased lists. No spam. Unsubscribe instructions accompany every briefing.</p></form>`;
+  if (form[0] !== next) await fs.writeFile(file, html.replace(form[0], next));
 }
 
 // Regenerates every page and file derived from data/signal.json.
@@ -214,6 +244,7 @@ export async function buildSite({ touch = false } = {}) {
   }
   await fs.writeFile(path.join(ROOT, 'signal-brief.html'), renderSignalIndex(editions));
   await fs.writeFile(path.join(ROOT, 'index.html'), renderHome(editions));
+  await applySignupForm();
   await fs.writeFile(path.join(ROOT, 'explainers.html'), renderExplainers());
   await buildSitemap(editions, (data.updated_at || new Date().toISOString()).slice(0, 10));
   await buildFeed(editions, data.updated_at);
