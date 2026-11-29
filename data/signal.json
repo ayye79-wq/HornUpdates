@@ -6,7 +6,7 @@
       "number": 1,
       "date": "2026-11-29",
       "title": "Fighting near Badme raises Ethiopia–Eritrea stakes; Sudan rejects Abiy's mediation",
-      "intro": "Federal and Tigray forces clashed near Badme, where Eritrean troops had been reported deployed, as Addis Ababa and Asmara traded accusations of arming each other's opponents. Khartoum rejected Abiy's offer to host Sudanese talks and accused Ethiopia of backing the RSF on the Blue Nile front, where drone strikes reportedly killed 17 civilians. Ethiopia denies the allegations.",
+      "intro": "Federal and Tigray forces clashed near Badme, where Eritrean troops had been reported deployed, as Addis Ababa and Asmara traded accusations of arming each other's opponents. Khartoum rejected Abiy's offer to host Sudanese talks and accused Ethiopia of backing the RSF, which Ethiopia denies. Separately, drone strikes in Blue Nile state reportedly killed 17 civilians.",
       "url": "/signal/2026-11-29.html",
       "items": [
         {
@@ -141,7 +141,8 @@
             "title": "The Tigray war explained"
           }
         }
-      ]
+      ],
+      "modified": "2026-11-29"
     }
   ]
 }
