@@ -16,3 +16,6 @@
 .hu-footer a{color:#cbd5df;text-decoration:none}
 .hu-footer a:hover{color:#fff}
 @media(max-width:620px){.hu-header .hu-masthead{align-items:flex-start;flex-direction:column;padding:15px 18px 12px;gap:11px}.hu-header .hu-brand{font-size:1.7rem}}
+.hu-skip{position:absolute;left:8px;top:-60px;z-index:1000;background:#fff;color:#07111f;padding:8px 14px;border-radius:4px;font:700 .9rem/1.2 Inter,ui-sans-serif,system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.hu-skip:focus{top:8px}
+.hu-header a:focus-visible,.hu-footer a:focus-visible{outline:2px solid #73dce8;outline-offset:3px}

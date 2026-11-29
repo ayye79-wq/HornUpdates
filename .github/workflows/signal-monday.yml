@@ -1,0 +1,73 @@
+name: Monday Signal prep
+
+# Every Monday morning (07:00 Addis Ababa): if the Signal inbox PR has nothing ticked,
+# Claude pre-ticks a suggested list; then the editor gets one email with this week's
+# picks and a link to the inbox. Nothing is published by this workflow.
+on:
+  schedule:
+    - cron: '0 4 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  prep:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+      INBOX_BRANCH: automation/refresh-news-inbox
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+
+      - name: Read the open inbox
+        id: inbox
+        run: |
+          if ! gh pr view "$INBOX_BRANCH" --json state,url,body > "$RUNNER_TEMP/pr.json" 2>/dev/null || [ "$(jq -r .state "$RUNNER_TEMP/pr.json")" != "OPEN" ]; then
+            echo "No open Signal inbox PR; nothing to do."
+            echo "open=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          jq -r .body "$RUNNER_TEMP/pr.json" > "$RUNNER_TEMP/previous-body.md"
+          git fetch --depth=1 origin "$INBOX_BRANCH"
+          git show FETCH_HEAD:data/inbox.json > "$RUNNER_TEMP/inbox.json"
+          ticked=$(sed -n 's/^- \[[xX]\] `\([^`]*\)`.*/\1/p' "$RUNNER_TEMP/previous-body.md" | paste -sd, -)
+          {
+            echo "open=true"
+            echo "url=$(jq -r .url "$RUNNER_TEMP/pr.json")"
+            echo "ticked=$ticked"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Claude suggests this week's stories
+        id: suggest
+        if: steps.inbox.outputs.open == 'true' && steps.inbox.outputs.ticked == '' && env.ANTHROPIC_API_KEY != ''
+        run: node scripts/suggest-picks.mjs "$RUNNER_TEMP/inbox.json"
+
+      - name: Pre-tick the suggestions in the inbox PR
+        if: steps.suggest.outputs.ids != ''
+        env:
+          INBOX_FILE: ${{ runner.temp }}/inbox.json
+          PREVIOUS_BODY_FILE: ${{ runner.temp }}/previous-body.md
+          SUGGESTED_IDS: ${{ steps.suggest.outputs.ids }}
+        run: |
+          node scripts/inbox-pr-body.mjs "$RUNNER_TEMP/new-body.md"
+          gh pr edit "$INBOX_BRANCH" --body-file "$RUNNER_TEMP/new-body.md"
+
+      - name: Email the editor
+        if: steps.inbox.outputs.open == 'true' && env.RESEND_API_KEY != ''
+        env:
+          EMAIL_KIND: monday
+          INBOX_FILE: ${{ runner.temp }}/inbox.json
+          SUGGESTED_IDS: ${{ steps.suggest.outputs.ids || steps.inbox.outputs.ticked }}
+          APPROVAL_PR_URL: ${{ steps.inbox.outputs.url }}
+          APPROVAL_EMAIL_TO: ${{ vars.APPROVAL_EMAIL_TO || 'Ayye79@gmail.com' }}
+          APPROVAL_EMAIL_FROM: ${{ vars.APPROVAL_EMAIL_FROM || 'HornUpdates Approvals <approvals@hornupdates.com>' }}
+        run: node scripts/send-approval-email.mjs
