@@ -18,6 +18,7 @@ export const TOPICS = ['Politics', 'Conflict & Security', 'Economy', 'Humanitari
 
 // Background reading Claude may attach to a Signal item.
 export const EXPLAINERS = [
+  { url: '/explainer-ethiopia-constitution.html', title: 'Ethiopia’s constitution changes', blurb: 'The presidency, secession, land and Addis Ababa: what was approved and what is disputed.', region: 'Ethiopia' },
   { url: '/explainer-tigray.html', title: 'The Tigray war explained', blurb: 'Causes, human cost, the Pretoria deal and what remains unresolved.', region: 'Ethiopia' },
   { url: '/explainer-gerd-nile.html', title: 'GERD and the Nile dispute', blurb: 'Why Ethiopia, Egypt and Sudan have not reached a deal on the dam.', region: 'Ethiopia' },
   { url: '/explainer-ethiopia-sea.html', title: 'Why Ethiopia wants Red Sea access', blurb: 'The landlocked state’s options and how they reshape the region.', region: 'Ethiopia' },
